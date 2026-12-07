@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -110,7 +110,6 @@ public static class MechanicsSetup
         clip.name=Path.GetFileNameWithoutExtension(path);clip.frameRate=30;clip.wrapMode=WrapMode.ClampForever;
         foreach(var binding in AnimationUtility.GetCurveBindings(original))
         {
-            // Only moving transforms: static root transforms must never overwrite placement.
             bool match=targetPath=="DOORS" ? (binding.path=="DoorLeaf" || binding.path=="DoorLeft" || binding.path=="DoorRight") : binding.path==targetPath;
             if(!match || !binding.propertyName.StartsWith("m_LocalRotation."))continue;
             var source=AnimationUtility.GetEditorCurve(original,binding);
@@ -254,7 +253,6 @@ public static class MechanicsSetup
         var lampGO=new GameObject("SwitchControlledLamp");lampGO.transform.SetParent(area.transform,false);lampGO.transform.localPosition=new Vector3(4.5f,2.9f,-1.2f);
         var lamp=lampGO.AddComponent<Light>();lamp.type=LightType.Point;lamp.range=7;lamp.intensity=4;lamp.color=new Color(1f,0.86f,0.65f);lamp.enabled=false;
         lightSwitch.GetComponent<MechanicalInteractable>().controlledLights=new[]{lamp};
-        // Existing environment is retained. Supply collision where imported meshes lacked it.
         foreach(var g in scene.GetRootGameObjects().Where(g=>g!=area))
         {
             foreach(var mf in g.GetComponentsInChildren<MeshFilter>())
@@ -323,7 +321,6 @@ public static class MechanicsSetup
             foreach(var p in poseBefore)Require(Quaternion.Angle(p.Value,p.Key.localRotation)<0.3f,"Did not restore pose "+c.name);
             report.Add("PASS "+c.displayName+": moves, reverses, restores, independent");
         }
-        // Ray-based interaction must not pass through walls and must address the correct lever.
         Physics.SyncTransforms();
         var panel=controls.Where(c=>c.name.StartsWith("Switch") || c.name=="MainLever").ToArray();
         foreach(var c in panel)
