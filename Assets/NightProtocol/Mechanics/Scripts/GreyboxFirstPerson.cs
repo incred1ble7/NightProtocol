@@ -99,7 +99,11 @@ namespace NightProtocol.Mechanics
             NPInteractable shiftTarget = null;
             if (Physics.Raycast(ray, out RaycastHit hit, interactDistance, ~0, QueryTriggerInteraction.Ignore))
             {
-                shiftTarget = hit.collider.GetComponentInParent<NPInteractable>();
+                // Берём первый доступный интерактив (например, точка осмотра, а после осмотра — её фонарь)
+                var candidates = hit.collider.GetComponentsInParent<NPInteractable>();
+                foreach (var c in candidates)
+                    if (c.isActiveAndEnabled && c.IsAvailable) { shiftTarget = c; break; }
+                if (!shiftTarget && candidates.Length > 0) shiftTarget = candidates[0];
                 if (!shiftTarget) focused = FindMechanicalTarget(hit.collider);
             }
 
