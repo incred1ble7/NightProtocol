@@ -16,6 +16,11 @@ namespace NightProtocol.Mechanics
         public float interactDistance = 3f;
         public float jumpHeight = 0.8f;
         [SerializeField] bool allowJumpAndSprint = true;
+        [Tooltip("Бег на Shift с расходом выносливости (не зависит от прыжка).")]
+        [SerializeField] bool allowSprint = true;
+        [SerializeField] NPStamina stamina;
+        [Tooltip("На сколько градусов расширяется обзор при беге.")]
+        [SerializeField] float sprintFovBoost = 5f;
         [SerializeField] TMP_Text interactionPrompt;
         [SerializeField] NPShiftProgress shiftProgress;
         [SerializeField] NPInteriorAudio interiorAudio;
@@ -37,7 +42,11 @@ namespace NightProtocol.Mechanics
             body = GetComponent<CharacterController>();
             spawn = transform.position;
             if (!viewCamera) viewCamera = GetComponentInChildren<Camera>();
+            if (!stamina) stamina = GetComponent<NPStamina>();
+            if (!stamina && allowSprint) stamina = gameObject.AddComponent<NPStamina>();
+            if (viewCamera) baseFov = viewCamera.fieldOfView;
         }
+        float baseFov, sprintBlend;
         void Start() { CaptureMouse(); }
         void OnDisable() { Cursor.lockState = CursorLockMode.None; Cursor.visible = true; }
         void OnApplicationFocus(bool hasFocus)
@@ -87,7 +96,12 @@ namespace NightProtocol.Mechanics
             if (body.isGrounded && verticalVelocity < 0) verticalVelocity = -2f;
             if (allowJumpAndSprint && active && body.isGrounded && keys.spaceKey.wasPressedThisFrame) verticalVelocity = Mathf.Sqrt(2f * 18f * jumpHeight);
             verticalVelocity -= 18f * Time.deltaTime;
-            float speed = allowJumpAndSprint && keys.leftShiftKey.isPressed ? sprintSpeed : walkSpeed;
+            bool wantsSprint = (allowSprint || allowJumpAndSprint) && active && keys.leftShiftKey.isPressed && movement.y > 0.1f;
+            if (stamina) stamina.Tick(wantsSprint, Time.deltaTime);
+            bool sprinting = wantsSprint && (!stamina || stamina.IsSprinting);
+            float speed = sprinting ? sprintSpeed : walkSpeed;
+            sprintBlend = Mathf.MoveTowards(sprintBlend, sprinting ? 1f : 0f, Time.deltaTime * 4f);
+            viewCamera.fieldOfView = baseFov + sprintFovBoost * Mathf.SmoothStep(0f, 1f, sprintBlend);
             Vector3 velocity = (transform.right * movement.x + transform.forward * movement.y) * speed + Vector3.up * verticalVelocity;
             Vector3 previousPosition = transform.position;
             bool groundedBeforeMove = body.isGrounded;
