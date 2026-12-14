@@ -18,6 +18,10 @@ public class SnakeGameSession : MonoBehaviour
 
     public event Action<int> ScoreChanged;
     public event Action Won;
+    public event Action Eaten;
+    public event Action Lost;
+    public event Action Restarted;
+    public event Action Turned;
 
     public int Score { get; private set; }
     public int TargetScore { get; set; } = 100;
@@ -27,6 +31,7 @@ public class SnakeGameSession : MonoBehaviour
     private GameObject _snake;
     private Transform _head;
     private EatTaleIncrementer _eater;
+    private SnakeKeyboardInputHandler _input;
     private float _restartAt = -1f;
 
     private void Awake()
@@ -55,7 +60,7 @@ public class SnakeGameSession : MonoBehaviour
         }
 
         IsRunning = true;
-        Restart();
+        Restart(afterLoss: false);
     }
 
     public void End()
@@ -81,7 +86,7 @@ public class SnakeGameSession : MonoBehaviour
         if (_restartAt >= 0f)
         {
             if (Time.unscaledTime >= _restartAt)
-                Restart();
+                Restart(afterLoss: true);
             return;
         }
 
@@ -98,7 +103,7 @@ public class SnakeGameSession : MonoBehaviour
         }
     }
 
-    private void Restart()
+    private void Restart(bool afterLoss)
     {
         DestroySnake();
         _restartAt = -1f;
@@ -113,19 +118,28 @@ public class SnakeGameSession : MonoBehaviour
         _snake = Instantiate(_snakePrefab, _snakeSpawn.position, Quaternion.identity, transform);
         _eater = _snake.GetComponentInChildren<EatTaleIncrementer>();
         _head = _eater ? _eater.transform : null;
+        _input = _snake.GetComponentInChildren<SnakeKeyboardInputHandler>();
 
         if (_eater)
             _eater.Eaten += OnEaten;
+        if (_input)
+            _input.Turned += OnTurned;
+
+        if (afterLoss)
+            Restarted?.Invoke();
     }
 
     private void Lose()
     {
-        DetachEater();
+        DetachSnakeEvents();
         _snake = null;
         _head = null;
         _restartAt = Time.unscaledTime + _restartDelay;
         SetMessage("GAME OVER");
+        Lost?.Invoke();
     }
+
+    private void OnTurned() => Turned?.Invoke();
 
     private void OnEaten()
     {
@@ -135,6 +149,7 @@ public class SnakeGameSession : MonoBehaviour
         Score += _pointsPerEat;
         RefreshScore();
         ScoreChanged?.Invoke(Score);
+        Eaten?.Invoke();
 
         if (Score >= TargetScore)
             Win();
@@ -150,11 +165,9 @@ public class SnakeGameSession : MonoBehaviour
             var mover = _head.GetComponent<IncrementObjectMover>();
             if (mover)
                 mover.Stop();
-
-            var input = _head.GetComponent<SnakeKeyboardInputHandler>();
-            if (input)
-                input.enabled = false;
         }
+        if (_input)
+            _input.enabled = false;
 
         SetMessage("YOU WIN!");
         Won?.Invoke();
@@ -173,7 +186,7 @@ public class SnakeGameSession : MonoBehaviour
 
     private void DestroySnake()
     {
-        DetachEater();
+        DetachSnakeEvents();
 
         if (_snake)
             Destroy(_snake);
@@ -182,12 +195,15 @@ public class SnakeGameSession : MonoBehaviour
         _head = null;
     }
 
-    private void DetachEater()
+    private void DetachSnakeEvents()
     {
         if (_eater)
             _eater.Eaten -= OnEaten;
+        if (_input)
+            _input.Turned -= OnTurned;
 
         _eater = null;
+        _input = null;
     }
 
     private void RefreshScore()

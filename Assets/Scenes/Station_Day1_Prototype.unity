@@ -75655,20 +75655,76 @@ MonoBehaviour:
   screenMaterialIndex: 1
   gameScreenMaterial: {fileID: 2100000, guid: bdd751ac216ca024286f5187f2bf5e91, type: 2}
   closeDelayAfterWin: 2
+  screenOnSound:
+    Guid:
+      Data1: 317241196
+      Data2: 1138071475
+      Data3: -16741451
+      Data4: -2083102747
+    Path: event:/sfx/Comp start
   openSound:
     Guid:
-      Data1: -1754849541
-      Data2: 1121912264
-      Data3: -882492231
-      Data4: -2097191263
-    Path: event:/sfx/Computer start
+      Data1: -1718595279
+      Data2: 1133988991
+      Data3: -1330998364
+      Data4: 1227133927
+    Path: event:/sfx/select sound  snake
+  startSound:
+    Guid:
+      Data1: 2039907380
+      Data2: 1322589259
+      Data3: -1824707664
+      Data4: 140402710
+    Path: event:/sfx/snake game start
+  exitSound:
+    Guid:
+      Data1: -1622917866
+      Data2: 1094341820
+      Data3: 2056193938
+      Data4: -19321861
+    Path: event:/sfx/minigame exit
+  turnSound:
+    Guid:
+      Data1: -1320746590
+      Data2: 1185228330
+      Data3: 946266293
+      Data4: 836692095
+    Path: event:/sfx/snake turn
+  eatSound:
+    Guid:
+      Data1: -736182061
+      Data2: 1221169393
+      Data3: -2077382475
+      Data4: 1903217842
+    Path: event:/sfx/minigame eat
+  gameOverSound:
+    Guid:
+      Data1: -1981984790
+      Data2: 1126951336
+      Data3: -507440196
+      Data4: -1495540376
+    Path: event:/sfx/minigame gameover
+  restartSound:
+    Guid:
+      Data1: -454450044
+      Data2: 1180629893
+      Data3: 1006302372
+      Data4: 1557668436
+    Path: event:/sfx/minigame restart
   winSound:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: -752734014
+      Data2: 1231259787
+      Data3: 1928656302
+      Data4: -1848160778
+    Path: event:/sfx/snake victory
+  musicSound:
+    Guid:
+      Data1: 1982854387
+      Data2: 1218139249
+      Data3: -1038033747
+      Data4: -1337698571
+    Path: event:/sfx/minigame music
 --- !u!65 &1131816471
 BoxCollider:
   m_ObjectHideFlags: 0
