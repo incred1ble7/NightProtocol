@@ -27,6 +27,8 @@ public class SnakeKeyboardInputHandler : MonoBehaviour
     [SerializeField]
     private Key _altForwardKeyCode = Key.W;
 
+    public event System.Action Turned;
+
     private IObjectMover _objectMover;
     private Vector3 _lastPosition;
     private Vector3 _lastDirection;
@@ -74,9 +76,14 @@ public class SnakeKeyboardInputHandler : MonoBehaviour
     private void TryRotate(float angle)
     {
         var rotation = Quaternion.Euler(0, 0, angle);
-        if (Vector3.Dot(rotation * Vector3.right, _lastDirection) < -0.5f)
+        Vector3 requestedDirection = rotation * Vector3.right;
+        Vector3 previousDirection = transform.right;
+        if (Vector3.Dot(requestedDirection, _lastDirection) < -0.5f
+            || Vector3.Dot(requestedDirection, previousDirection) > 0.99f)
             return;
 
         _objectMover.Rotate(rotation);
+        if (Vector3.Dot(transform.right, previousDirection) < 0.99f)
+            Turned?.Invoke();
     }
 }

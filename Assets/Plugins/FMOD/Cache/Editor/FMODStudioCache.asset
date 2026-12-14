@@ -53,7 +53,34 @@ MonoBehaviour:
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 520
+  Length: 410
+--- !u!114 &-7254727964227416480
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/sfx/minigame exit
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/sfx/minigame exit
+  Guid:
+    Data1: -1622917866
+    Data2: 1094341820
+    Data3: 2056193938
+    Data4: -19321861
+  Banks:
+  - {fileID: 561397230235831102}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 2114
 --- !u!114 &-6848901993723912382
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -81,6 +108,87 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 360
+--- !u!114 &-5116699019933557107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/sfx/minigame restart
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/sfx/minigame restart
+  Guid:
+    Data1: -454450044
+    Data2: 1180629893
+    Data3: 1006302372
+    Data4: 1557668436
+  Banks:
+  - {fileID: 561397230235831102}
+  IsStream: 1
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1798
+--- !u!114 &-4994720407283006529
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/sfx/minigame eat
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/sfx/minigame eat
+  Guid:
+    Data1: -736182061
+    Data2: 1221169393
+    Data3: -2077382475
+    Data4: 1903217842
+  Banks:
+  - {fileID: 561397230235831102}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 182
+--- !u!114 &-4934358618756843184
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/sfx/Comp start
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/sfx/Comp start
+  Guid:
+    Data1: 317241196
+    Data2: 1138071475
+    Data3: -16741451
+    Data4: -2083102747
+  Banks:
+  - {fileID: 561397230235831102}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 391
 --- !u!114 &-4481617178037390919
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -108,6 +216,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 450
+--- !u!114 &-3626035355671062457
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/sfx/minigame confirm
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/sfx/minigame confirm
+  Guid:
+    Data1: -948628710
+    Data2: 1091308545
+    Data3: -1118122091
+    Data4: -416670018
+  Banks:
+  - {fileID: 561397230235831102}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 235
 --- !u!114 &-2265315095892606434
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -161,7 +296,61 @@ MonoBehaviour:
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 780
+  Length: 501
+--- !u!114 &-1952870841255993563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/sfx/snake victory
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/sfx/snake victory
+  Guid:
+    Data1: -752734014
+    Data2: 1231259787
+    Data3: 1928656302
+    Data4: -1848160778
+  Banks:
+  - {fileID: 561397230235831102}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1306
+--- !u!114 &-1936978858969575634
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/sfx/select sound  snake
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/sfx/select sound  snake
+  Guid:
+    Data1: -1718595279
+    Data2: 1133988991
+    Data3: -1330998364
+    Data4: 1227133927
+  Banks:
+  - {fileID: 561397230235831102}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 820
 --- !u!114 &-1142978549935263808
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -220,13 +409,24 @@ MonoBehaviour:
   - {fileID: 7074836454321989698}
   - {fileID: -6848901993723912382}
   - {fileID: -1142978549935263808}
+  - {fileID: -1936978858969575634}
+  - {fileID: 3382131129846002368}
+  - {fileID: -7254727964227416480}
+  - {fileID: -3626035355671062457}
+  - {fileID: -4934358618756843184}
+  - {fileID: -5116699019933557107}
+  - {fileID: 2641778649684004234}
+  - {fileID: -1952870841255993563}
+  - {fileID: -4994720407283006529}
+  - {fileID: 3802577846850840981}
+  - {fileID: 9060414436439985390}
   EditorParameters: []
   MasterBanks:
   - {fileID: 712124453880434791}
   StringsBanks:
   - {fileID: 5031226355123802278}
   cacheVersion: 131861
-  cacheTime: 639313120469110874
+  cacheTime: 639328170641008812
   SerializableEventsDict:
   - key: event:/sfx/lever sfx
     index: 0
@@ -246,6 +446,38 @@ MonoBehaviour:
     index: 7
   - key: event:/sfx/generator
     index: 8
+  - key: event:/sfx/Computer start
+    index: 9
+  - key: event:/sfx/light
+    index: 10
+  - key: event:/sfx/task finish
+    index: 11
+  - key: event:/sfx/interaction
+    index: 12
+  - key: event:/sfx/inspected
+    index: 13
+  - key: event:/sfx/select sound  snake
+    index: 14
+  - key: event:/sfx/snake game start
+    index: 15
+  - key: event:/sfx/minigame exit
+    index: 16
+  - key: event:/sfx/minigame confirm
+    index: 17
+  - key: event:/sfx/Comp start
+    index: 18
+  - key: event:/sfx/minigame restart
+    index: 19
+  - key: event:/sfx/snake turn
+    index: 20
+  - key: event:/sfx/snake victory
+    index: 21
+  - key: event:/sfx/minigame eat
+    index: 22
+  - key: event:/sfx/minigame gameover
+    index: 23
+  - key: event:/sfx/minigame music
+    index: 24
 --- !u!114 &561397230235831102
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -261,10 +493,10 @@ MonoBehaviour:
   Path: ../../../Desktop/Other/Night Protocol Bank/np/Build/Desktop/sfx.bank
   Name: sfx
   StudioPath: bank:/sfx
-  lastModified: 639313120469110874
+  lastModified: 639328170641008812
   FileSizes:
   - Name: Desktop
-    Value: 2155040
+    Value: 3212192
   Exists: 1
 --- !u!114 &712124453880434791
 MonoBehaviour:
@@ -281,7 +513,7 @@ MonoBehaviour:
   Path: ../../../Desktop/Other/Night Protocol Bank/np/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639313112343369324
+  lastModified: 639328160578002501
   FileSizes:
   - Name: Desktop
     Value: 1074
@@ -340,6 +572,87 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 895
+--- !u!114 &2641778649684004234
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/sfx/snake turn
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/sfx/snake turn
+  Guid:
+    Data1: -1320746590
+    Data2: 1185228330
+    Data3: 946266293
+    Data4: 836692095
+  Banks:
+  - {fileID: 561397230235831102}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 6
+--- !u!114 &3382131129846002368
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/sfx/snake game start
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/sfx/snake game start
+  Guid:
+    Data1: 2039907380
+    Data2: 1322589259
+    Data3: -1824707664
+    Data4: 140402710
+  Banks:
+  - {fileID: 561397230235831102}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1478
+--- !u!114 &3802577846850840981
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/sfx/minigame gameover
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/sfx/minigame gameover
+  Guid:
+    Data1: -1981984790
+    Data2: 1126951336
+    Data3: -507440196
+    Data4: -1495540376
+  Banks:
+  - {fileID: 561397230235831102}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 384
 --- !u!114 &4366392865636258479
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -382,10 +695,10 @@ MonoBehaviour:
   Path: ../../../Desktop/Other/Night Protocol Bank/np/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639313112343384361
+  lastModified: 639328160578017536
   FileSizes:
   - Name: Desktop
-    Value: 1418
+    Value: 1912
   Exists: 1
 --- !u!114 &5987934028289611926
 MonoBehaviour:
@@ -440,7 +753,7 @@ MonoBehaviour:
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 4625
+  Length: 3948
 --- !u!114 &8596415500248218870
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -495,3 +808,30 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 746
+--- !u!114 &9060414436439985390
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/sfx/minigame music
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/sfx/minigame music
+  Guid:
+    Data1: 1982854387
+    Data2: 1218139249
+    Data3: -1038033747
+    Data4: -1337698571
+  Banks:
+  - {fileID: 561397230235831102}
+  IsStream: 1
+  Is3D: 1
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 43650
